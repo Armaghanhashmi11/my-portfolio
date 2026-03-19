@@ -1,0 +1,152 @@
+/* ============================================================
+   index.css  –  Tailwind + all custom animations
+   ============================================================ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+@layer utilities {
+
+  /* ── Cursor blink ── */
+  .animate-blink {
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  /* ── Generic float ── */
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+
+  .animate-floatB {
+    animation: floatB 8s ease-in-out infinite 2s;
+  }
+  @keyframes floatB { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-10px) rotate(3deg)} }
+
+  /* ── Spinning ring ── */
+  .animate-spin-slow {
+    animation: spinSlow 40s linear infinite;
+  }
+  @keyframes spinSlow { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+
+  /* ── Gradient text shift ── */
+  .animate-gradShift {
+    animation: gradShift 4s ease infinite;
+  }
+  @keyframes gradShift { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+
+  /* ── Scrolling tech tag strip ── */
+  .animate-tagScroll {
+    animation: tagScroll 32s linear infinite;
+  }
+  @keyframes tagScroll { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+  /* ── Terminal line fade-in ── */
+  .animate-fadeIn {
+    animation: fadeIn 0.3s ease;
+  }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(-6px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ── Status dot pulse ── */
+  .animate-glowPulse {
+    animation: glowPulse 2s ease-in-out infinite;
+  }
+  @keyframes glowPulse { 0%,100%{box-shadow:0 0 8px rgba(52,211,153,0.4)} 50%{box-shadow:0 0 20px rgba(52,211,153,0.9)} }
+
+  /* ════════════════════════════════
+     SPACE THEME ANIMATIONS
+  ════════════════════════════════ */
+
+  /* Rocket — flies in from bottom-right diagonally, loops */
+  .animate-rocketFly {
+    animation: rocketFly 12s ease-in-out infinite;
+  }
+  @keyframes rocketFly {
+    0%   { transform: translate(0px, 0px)    rotate(-30deg); opacity: 1;   }
+    45%  { transform: translate(-30px,-40px) rotate(-28deg); opacity: 1;   }
+    50%  { transform: translate(-35px,-45px) rotate(-28deg); opacity: 0;   }
+    51%  { transform: translate(60px, 60px)  rotate(-30deg); opacity: 0;   }
+    55%  { transform: translate(50px, 50px)  rotate(-30deg); opacity: 1;   }
+    100% { transform: translate(0px, 0px)    rotate(-30deg); opacity: 1;   }
+  }
+
+  /* Rocket flame flicker */
+  .animate-flame {
+    animation: flamePulse 0.15s ease-in-out infinite alternate;
+  }
+  @keyframes flamePulse { from{transform:scaleY(1)} to{transform:scaleY(1.25)} }
+
+  .animate-flame2 {
+    animation: flamePulse 0.1s ease-in-out infinite alternate-reverse;
+  }
+
+  /* Astronaut 1 — gentle tumbling float */
+  .animate-astronaut1 {
+    animation: astro1 7s ease-in-out infinite;
+  }
+  @keyframes astro1 {
+    0%   { transform: translateY(0px)   rotate(0deg);   }
+    25%  { transform: translateY(-18px) rotate(8deg);   }
+    50%  { transform: translateY(-10px) rotate(-5deg);  }
+    75%  { transform: translateY(-22px) rotate(10deg);  }
+    100% { transform: translateY(0px)   rotate(0deg);   }
+  }
+
+  /* Astronaut 2 — different rhythm, already pre-flipped with scaleX(-1) in JSX */
+  .animate-astronaut2 {
+    animation: astro2 9s ease-in-out infinite 1.5s;
+  }
+  @keyframes astro2 {
+    0%   { transform: scaleX(-1) rotate(-25deg) translateY(0px);   }
+    33%  { transform: scaleX(-1) rotate(-18deg) translateY(-15px); }
+    66%  { transform: scaleX(-1) rotate(-30deg) translateY(-8px);  }
+    100% { transform: scaleX(-1) rotate(-25deg) translateY(0px);   }
+  }
+
+  /* Planets — slow float at different speeds */
+  .animate-floatSlow {
+    animation: floatSlow 10s ease-in-out infinite;
+  }
+  @keyframes floatSlow { 0%,100%{transform:translateY(0px)} 50%{transform:translateY(-20px)} }
+
+  .animate-floatMed {
+    animation: floatMed 7s ease-in-out infinite 1s;
+  }
+  @keyframes floatMed { 0%,100%{transform:translateY(0px)} 50%{transform:translateY(-14px)} }
+
+  /* Shooting stars */
+  .animate-shootingStar1 {
+    animation: shootStar 6s linear infinite;
+  }
+  @keyframes shootStar {
+    0%   { transform: translateX(-10%) translateY(0);   opacity: 0; }
+    5%   { opacity: 1; }
+    30%  { transform: translateX(120vw) translateY(20px); opacity: 0; }
+    100% { transform: translateX(120vw) translateY(20px); opacity: 0; }
+  }
+
+  .animate-shootingStar2 {
+    animation: shootStar2 9s linear infinite 3s;
+  }
+  @keyframes shootStar2 {
+    0%   { transform: translateX(-10%) translateY(0);    opacity: 0; }
+    5%   { opacity: 1; }
+    35%  { transform: translateX(120vw) translateY(40px); opacity: 0; }
+    100% { transform: translateX(120vw) translateY(40px); opacity: 0; }
+  }
+}
+
+/* ── Base font ── */
+body {
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar       { width: 5px; }
+::-webkit-scrollbar-track { background: #05080f; }
+::-webkit-scrollbar-thumb { background: linear-gradient(#7c3aed, #38bdf8); border-radius: 3px; }
