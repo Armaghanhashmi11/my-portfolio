@@ -55,7 +55,7 @@ export default function Navbar({ links, active, onNavigate }) {
         </div>
 
         {/* CV download */}
-        <a href="/resume.pdf" download="Armaghan_Hashmi_CV.pdf"
+        <a href="/Resume.pdf" download="Armaghan_Hashmi_CV.pdf"
            className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-sm font-semibold text-white
                       border border-violet-400/40 hover:bg-violet-500/20 hover:-translate-y-0.5
                       transition-all duration-200">

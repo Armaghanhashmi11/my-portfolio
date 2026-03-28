@@ -88,7 +88,7 @@ export default function Contact({ contactItems, email }) {
             </p>
           </div>
           <a
-            href="/resume.pdf"
+            href="/Resume.pdf"
             download="Armaghan_Hashmi_CV.pdf"
             className="flex-shrink-0 flex items-center gap-2 px-6 py-2.5 rounded-xl
                        bg-gradient-to-r from-cyan-500 to-sky-500 text-slate-900

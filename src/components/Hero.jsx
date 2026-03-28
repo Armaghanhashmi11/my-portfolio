@@ -273,7 +273,7 @@ export default function Hero({ me, words, onNavigate }) {
             </button>
             {/* Download Resume — prominent like old site */}
           <button>
-            <a href="/resume.pdf" download="Armaghan_Hashmi_CV.pdf"
+            <a href="/Resume.pdf" download="Armaghan_Hashmi_CV.pdf"
                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm
                           text-white border border-violet-400/50
                           hover:-translate-y-0.5 transition-all duration-200"
